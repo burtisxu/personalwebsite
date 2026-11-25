@@ -9,9 +9,17 @@
       "#research-projects": "research.html", "#conferences": "activities.html",
       "#honors-awards": "activities.html", "#paper-slides": "slides.html"
     };
-    if ((window.location.pathname.endsWith("/") || window.location.pathname.endsWith("/index.html")) && legacySections[window.location.hash]) {
-      window.location.replace(legacySections[window.location.hash] + window.location.search + window.location.hash);
-      return;
+
+    function redirectLegacySection() {
+      var destination = legacySections[window.location.hash];
+      if (!destination) return false;
+      window.location.replace(destination + window.location.search + window.location.hash);
+      return true;
+    }
+
+    if (document.body.dataset.page === "home") {
+      if (redirectLegacySection()) return;
+      window.addEventListener("hashchange", redirectLegacySection);
     }
 
     /* =======================================================
@@ -159,68 +167,21 @@
       data.personal.name;
 
     if (document.getElementById("hero")) {
+      var personal = data.personal;
+      var affiliation = data.education && data.education[0];
+      var heroAvatar = document.getElementById("heroAvatar");
 
-    /* =======================================================
-       Hero
-       ======================================================= */
+      document.getElementById("heroName").textContent = personal.name;
+      document.getElementById("heroTitle").textContent = personal.title || "";
+      document.getElementById("heroAffiliation").textContent = affiliation ? affiliation.school || "" : "";
+      document.getElementById("heroBio").textContent = personal.bio || "";
 
-    document.getElementById(
-      "heroName"
-    ).textContent =
-      data.personal.name;
-
-    document.getElementById(
-      "heroTitle"
-    ).textContent =
-      data.personal.title || "";
-
-    var affiliation =
-      document.getElementById(
-        "heroAffiliation"
-      );
-
-    if (
-      data.education &&
-      data.education.length > 0
-    ) {
-
-      affiliation.textContent =
-        data.education[0].school || "";
-
-    }
-
-    document.getElementById(
-      "heroBio"
-    ).textContent =
-      data.personal.bio || "";
-
-    /* =======================================================
-       Hero Image
-       ======================================================= */
-
-    var heroAvatar =
-      document.getElementById(
-        "heroAvatar"
-      );
-
-    if (
-      data.personal.avatar
-    ) {
-
-      heroAvatar.src =
-        data.personal.avatar;
-
-      heroAvatar.alt =
-        "Portrait of " +
-        data.personal.name;
-
-    } else {
-
-      heroAvatar.parentElement.style.display =
-        "none";
-
-    }
-
+      if (personal.avatar) {
+        heroAvatar.src = personal.avatar;
+        heroAvatar.alt = "Portrait of " + personal.name;
+      } else {
+        heroAvatar.parentElement.hidden = true;
+      }
     }
 
     /* =======================================================
@@ -330,129 +291,6 @@
          */
 
       }
-
-    }
-
-    if (document.getElementById("hero")) {
-
-    /* =======================================================
-       Hero Links
-       ======================================================= */
-
-    var heroLinks =
-      document.querySelector(
-        ".hero-links"
-      );
-
-    var hasHeroLink =
-      false;
-
-    /* CV */
-
-    var cvLink =
-      document.getElementById(
-        "cvLink"
-      );
-
-    if (
-      contact.cv
-    ) {
-
-      cvLink.href =
-        contact.cv;
-
-      cvLink.hidden =
-        false;
-
-      hasHeroLink =
-        true;
-
-    }
-
-    /* Email */
-
-    var emailLink =
-      document.getElementById(
-        "emailLink"
-      );
-
-    if (
-      contact.email
-    ) {
-
-      emailLink.href =
-        "mailto:" +
-        contact.email;
-
-      emailLink.hidden =
-        false;
-
-      hasHeroLink =
-        true;
-
-    } else {
-
-      emailLink.hidden =
-        true;
-
-    }
-
-    /* Google Scholar */
-
-    var scholarLink =
-      document.getElementById(
-        "scholarLink"
-      );
-
-    if (
-      contact.scholar
-    ) {
-
-      setExternalLink(
-        scholarLink,
-        contact.scholar
-      );
-
-      scholarLink.hidden =
-        false;
-
-      hasHeroLink =
-        true;
-
-    }
-
-    /* ORCID */
-
-    var orcidLink =
-      document.getElementById(
-        "orcidLink"
-      );
-
-    if (
-      contact.orcid
-    ) {
-
-      setExternalLink(
-        orcidLink,
-        contact.orcid
-      );
-
-      orcidLink.hidden =
-        false;
-
-      hasHeroLink =
-        true;
-
-    }
-
-    if (
-      !hasHeroLink
-    ) {
-
-      heroLinks.style.display =
-        "none";
-
-    }
 
     }
 
@@ -1089,86 +927,27 @@
 
     }
 
-    if (document.getElementById("education")) {
-      document.getElementById("eduList").replaceChildren();
     /* =======================================================
        Education
        ======================================================= */
 
-    var educationSection =
-      document.getElementById(
-        "education"
-      );
+    var educationSection = document.getElementById("education");
 
-    var educationList =
-      document.getElementById(
-        "eduList"
-      );
+    if (educationSection) {
+      var educationList = document.getElementById("eduList");
+      var education = data.education || [];
+      educationList.replaceChildren();
+      educationSection.hidden = education.length === 0;
 
-    var education =
-      data.education || [];
-
-    if (
-      education.length === 0
-    ) {
-
-      educationSection.style.display =
-        "none";
-
-    } else {
-
-      education.forEach(
-        function (entry) {
-
-          var item =
-            document.createElement(
-              "div"
-            );
-
-          item.className =
-            "edu-item";
-
-          item.innerHTML =
-
-            '<span class="edu-school">' +
-
-              escHTML(
-                entry.school || ""
-              ) +
-
-            "</span>" +
-
-            " &mdash; " +
-
-            '<span class="edu-degree">' +
-
-              escHTML(
-                entry.degree || ""
-              ) +
-
-            "</span>" +
-
-            (
-              entry.year
-
-                ? ', <span class="edu-year">' +
-                  escHTML(
-                    entry.year
-                  ) +
-                  "</span>"
-
-                : ""
-            );
-
-          educationList.appendChild(
-            item
-          );
-
-        }
-      );
-
-    }
-
+      education.forEach(function (entry) {
+        var item = document.createElement("li");
+        item.className = "edu-item";
+        item.innerHTML =
+          '<span class="edu-degree">' + escHTML(entry.degree || "") + '</span>' +
+          (entry.year ? '<span class="edu-year">' + escHTML(entry.year) + '</span>' : '') +
+          '<span class="edu-school">' + escHTML(entry.school || "") + '</span>';
+        educationList.appendChild(item);
+      });
     }
 
     if (document.getElementById("contact")) {
@@ -1328,6 +1107,12 @@
       link.hidden = !contact.cv;
       if (contact.cv) link.href = contact.cv;
     });
+
+    var footerEmail = document.getElementById("footerEmail");
+    if (footerEmail) {
+      footerEmail.hidden = !contact.email;
+      if (contact.email) footerEmail.href = "mailto:" + contact.email;
+    }
 
     /* =======================================================
        Footer

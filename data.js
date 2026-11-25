@@ -37,7 +37,7 @@
       title: "PhD Student in Economic History",
 
       bio:
-        "I am a direct-entry PhD student in Economic History at the School of Economics, Renmin University of China. My research lies at the intersection of development economics and economic history, with a focus on how migration, culture, and historical shocks shape regional development, firm performance, and individual behavior over the long run.",
+        "My research combines development economics and economic history. I study how migration, culture, and historical shocks shape regional development, firm performance, and individual behavior over the long run.",
 
       avatar: "photo.jpg"
 
@@ -192,7 +192,7 @@
 
     link: "",
 
-    notes: ["Draft coming soon !"]
+    notes: ["Draft coming soon."]
   },
 
   {
@@ -218,7 +218,7 @@
     link: "",
 
     notes: [
-      "Draft coming soon !",
+      "Draft coming soon.",
       "Presented at the 25th China Economics Annual Conference."
     ]
   },
@@ -246,7 +246,7 @@
     link: "",
 
     notes: [
-      "Draft coming soon !",
+      "Draft coming soon.",
       "Presented at the 2026 China Young Economists Forum, the CUHK Summer School of Asia in the Global Economy, the 25th China Economics Annual Conference, and the 12th International Workshop on Regional, Urban, and Spatial Economics."
     ]
   },
