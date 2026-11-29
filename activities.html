@@ -137,26 +137,6 @@
   >
 
   <!-- =========================================================
-       Fonts
-       ========================================================= -->
-
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  >
-
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  >
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- =========================================================
        Structured Data
 
        sameAs will be automatically populated from data.js
@@ -221,8 +201,8 @@
        Styles
        ========================================================= -->
 
-  <link rel="stylesheet" href="site.css?v=20261125-white">
-  <link rel="stylesheet" href="layout.css?v=20261125-white">
+  <link rel="stylesheet" href="site.css?v=20261129">
+  <link rel="stylesheet" href="layout.css?v=20261129">
 </head>
 <body data-page="activities">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -242,43 +222,47 @@
     <section class="page-intro">
       <div class="container">
         <h1 class="page-title">Activities</h1>
-        <div class="section-links" role="navigation" aria-label="Sections on this page">
-          <a href="#conferences">Conferences &amp; Talks</a>
-          <a href="#honors-awards">Honors &amp; Awards</a>
-        </div>
       </div>
     </section>
-<section id="conferences">
+    <div class="container section-layout">
+      <nav class="section-links" aria-label="Sections on this page">
+        <a href="#conferences">Conferences &amp; Talks</a>
+        <a href="#honors-awards">Honors &amp; Awards</a>
+      </nav>
+      <div class="section-content">
+        <section id="conferences">
 
-      <div class="container">
+          <div class="container">
 
-        <h2>
-          Conferences &amp; Talks
-        </h2>
+            <h2>
+              Conferences &amp; Talks
+            </h2>
 
-        <div
-          class="conf-list"
-          id="confList"
-        ><div class="conf-item"><div class="conf-year">2026</div><div class="conf-content"><span class="conf-title">China Young Economists Forum</span></div></div>
-<div class="conf-item"><div class="conf-year">2025</div><div class="conf-content"><span class="conf-title">The 25th China Economics Annual Conference</span></div></div>
-<div class="conf-item"><div class="conf-year">2024</div><div class="conf-content"><span class="conf-title">The 12th International Workshop on Regional, Urban, and Spatial Economics in China (RUSE)</span></div></div></div>
+            <div
+              class="conf-list"
+              id="confList"
+            ><div class="conf-item"><div class="conf-year">2026</div><div class="conf-content"><span class="conf-title">China Young Economists Forum</span></div></div>
+            <div class="conf-item"><div class="conf-year">2025</div><div class="conf-content"><span class="conf-title">The 25th China Economics Annual Conference</span></div></div>
+            <div class="conf-item"><div class="conf-year">2024</div><div class="conf-content"><span class="conf-title">The 12th International Workshop on Regional, Urban, and Spatial Economics in China (RUSE)</span></div></div></div>
 
+          </div>
+
+        </section>
+        <section id="honors-awards" aria-labelledby="honorsHeading">
+
+          <div class="container">
+
+            <h2 id="honorsHeading">
+              Honors &amp; Awards
+            </h2>
+
+            <div id="honorsList"><div class="honors-row"><div class="honors-year">2025</div><p class="honors-content"><span class="honors-name">Outstanding University Graduate of Sichuan Province</span><br><span class="honors-name">Outstanding Undergraduate Thesis</span> <span class="honors-institution">(Southwestern University of Finance and Economics)</span></p></div></div>
+
+          </div>
+
+        </section>
       </div>
-
-    </section>
-<section id="honors-awards" aria-labelledby="honorsHeading">
-
-      <div class="container">
-
-        <h2 id="honorsHeading">
-          Honors &amp; Awards
-        </h2>
-
-        <div id="honorsList"><div class="honors-row"><div class="honors-year">2025</div><p class="honors-content"><span class="honors-name">Outstanding University Graduate of Sichuan Province</span><br><span class="honors-name">Outstanding Undergraduate Thesis</span> <span class="honors-institution">(Southwestern University of Finance and Economics)</span></p></div></div>
-
-      </div>
-
-    </section>
+    </div>
   </main>
   <footer>
     <div class="container footer-inner">
