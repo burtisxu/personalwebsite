@@ -842,6 +842,9 @@
           var name = document.createElement(hasLink ? "a" : "span");
           name.className = "honors-name";
           name.textContent = award.title;
+          if (award.titleZh) {
+            name.title = award.titleZh;
+          }
 
           if (hasLink) {
             setExternalLink(name, award.url);

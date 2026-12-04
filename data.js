@@ -653,7 +653,7 @@
 
     /* =======================================================
        Honors & Awards
-       Displayed together by year on the homepage.
+       Displayed together by year on the Activities page.
        ======================================================= */
 
     honorsAwards: [
@@ -672,6 +672,86 @@
         title: "Outstanding Undergraduate Thesis",
         institution: "Southwestern University of Finance and Economics",
         year: "2025",
+        url: "",
+        notes: []
+      },
+
+      {
+        id: 3,
+        title: "University-Level Outstanding Undergraduate Graduate Award",
+        titleZh: "西南财经大学校级优秀本科毕业生",
+        institution: "Southwestern University of Finance and Economics",
+        year: "2025",
+        url: "",
+        notes: []
+      },
+
+      {
+        id: 4,
+        title: "Research and Innovation Scholarship",
+        titleZh: "西南财经大学科研科创奖学金",
+        institution: "Southwestern University of Finance and Economics",
+        year: "2025",
+        url: "",
+        notes: []
+      },
+
+      {
+        id: 5,
+        title: "Undergraduate Research Achievement Award",
+        titleZh: "西南财经大学本科生科研成果奖",
+        institution: "Southwestern University of Finance and Economics",
+        year: "2025",
+        url: "",
+        notes: []
+      },
+
+      {
+        id: 6,
+        title: "Research and Innovation Scholarship",
+        titleZh: "西南财经大学科研科创奖学金",
+        institution: "Southwestern University of Finance and Economics",
+        year: "2024",
+        url: "",
+        notes: []
+      },
+
+      {
+        id: 7,
+        title: "Research and Innovation Scholarship",
+        titleZh: "西南财经大学科研科创奖学金",
+        institution: "Southwestern University of Finance and Economics",
+        year: "2023",
+        url: "",
+        notes: []
+      },
+
+      {
+        id: 8,
+        title: "Merit Student Award",
+        titleZh: "西南财经大学三好学生",
+        institution: "Southwestern University of Finance and Economics",
+        year: "2023",
+        url: "",
+        notes: []
+      },
+
+      {
+        id: 9,
+        title: "First Prize, 18th Economics Knowledge Competition (Team Leader)",
+        titleZh: "第十八届西南财经大学经济学知识竞赛一等奖（负责人）",
+        institution: "Southwestern University of Finance and Economics",
+        year: "2023",
+        url: "",
+        notes: []
+      },
+
+      {
+        id: 10,
+        title: "Second Prize (Sichuan Division), 14th National Undergraduate Mathematics Competition",
+        titleZh: "第十四届全国大学生数学竞赛四川省二等奖",
+        institution: "",
+        year: "2023",
         url: "",
         notes: []
       }
@@ -826,6 +906,21 @@
           DEFAULTS,
           parsed
         );
+
+
+        // The local editor saved the original two published awards with the rest of the site data.
+        if (Array.isArray(parsed.honorsAwards)) {
+          var savedAwards = parsed.honorsAwards;
+          var missingAwards = DEFAULTS.honorsAwards.filter(function (award) {
+            return award.id > 2 && !savedAwards.some(function (savedAward) {
+              return savedAward &&
+                savedAward.title === award.title &&
+                String(savedAward.year).trim() === award.year &&
+                (savedAward.institution || "") === award.institution;
+            });
+          });
+          merged.honorsAwards = savedAwards.concat(deepClone(missingAwards));
+        }
 
 
         /* Replace a saved, untouched dissertation placeholder
