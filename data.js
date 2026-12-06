@@ -772,7 +772,7 @@
           "",
 
         conference:
-          "China Young Economists Forum",
+          "China Young Economists Forum, The 6th CCER–NCER Symposium on the Chinese Economy",
 
         location:
           "Beijing, China",
@@ -821,25 +821,7 @@
 
         type:
           "Presentation"
-      },
-       {
-        id: 4,
-
-        title:
-          "",
-
-        conference:
-          "The 6th CCER–NCER Symposium on the Chinese Economy",
-
-        location:
-          "Beijing, China",
-
-        date:
-          "2026",
-
-        type:
-          "Presentation"
-      },
+      }
 
     ],
 
