@@ -771,8 +771,7 @@
         title:
           "",
 
-        conference:
-          "China Young Economists Forum, The 6th CCER–NCER Symposium on the Chinese Economy",
+        conference: "China Young Economists Forum\nThe 6th CCER–NCER Symposium on the Chinese Economy",
 
         location:
           "Beijing, China",
