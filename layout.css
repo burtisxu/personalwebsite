@@ -647,4 +647,7 @@
   .dissertation-paper-progress {
     justify-content: flex-start;
   }
+  .conf-title {
+  white-space: pre-line;
+}
 }
