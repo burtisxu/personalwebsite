@@ -247,7 +247,7 @@
 
     notes: [
       "Draft coming soon.",
-      "Presented at the 2026 China Young Economists Forum, the CUHK Summer School of Asia in the Global Economy, the 25th China Economics Annual Conference, and the 12th International Workshop on Regional, Urban, and Spatial Economics."
+      "Presented at the 6th CCER–NCER Symposium on the Chinese Economy, the 2026 China Young Economists Forum, the CUHK Summer School of Asia in the Global Economy, the 25th China Economics Annual Conference, and the 12th International Workshop on Regional, Urban, and Spatial Economics."
     ]
   },
 
@@ -821,7 +821,25 @@
 
         type:
           "Presentation"
-      }
+      },
+       {
+        id: 4,
+
+        title:
+          "",
+
+        conference:
+          "The 6th CCER–NCER Symposium on the Chinese Economy",
+
+        location:
+          "Beijing, China",
+
+        date:
+          "2026",
+
+        type:
+          "Presentation"
+      },
 
     ],
 
