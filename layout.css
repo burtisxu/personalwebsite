@@ -8,7 +8,7 @@
   font-size: clamp(3rem, 5.7vw, 4.875rem);
   font-weight: 700;
   line-height: 1.06;
-  letter-spacing: -.042em;
+  letter-spacing: -.027em;
 }
 
 .page-summary {
@@ -110,7 +110,7 @@
   font-size: clamp(1.25rem, 2vw, 1.625rem);
   font-weight: 600;
   line-height: 1.28;
-  letter-spacing: -.027em;
+  letter-spacing: -.018em;
 }
 
 .project-title,
@@ -144,6 +144,7 @@
 
 .wp-status,
 .project-year {
+  flex-shrink: 0;
   max-width: 32%;
   color: var(--muted);
   font-size: .875rem;
@@ -519,7 +520,7 @@
   display: block;
   overflow: hidden;
   border: 1px solid var(--rule);
-  border-radius: .5rem;
+  border-radius: .875rem;
 }
 
 .slide-preview:hover {
@@ -595,7 +596,13 @@
 }
 
 .honors-content {
-  line-height: 1.85;
+  line-height: 1.7;
+}
+
+.honors-content br + .honors-name {
+  display: inline-block;
+  max-width: 100%;
+  margin-block-start: .5rem;
 }
 
 .honors-content a {
@@ -628,7 +635,8 @@
 }
 
 @media (max-width: 38rem) {
-  .wp-header {
+  .wp-header,
+  .project-heading {
     flex-direction: column;
   }
 
@@ -645,10 +653,25 @@
   }
 
   .slide-preview {
-    width: min(100%, 16rem);
+    width: min(100%, 23rem);
   }
 
   .dissertation-paper-progress {
     justify-content: flex-start;
   }
+}
+
+@media (max-width: 38rem) {
+  .honors-institution { display: block; margin-top: .25rem; line-height: 1.45; }
+  .honors-content br { display: none; }
+  .honors-content br + .honors-name { margin-block-start: 1rem; }
+  .conf-item, .honors-row { grid-template-columns: 1fr; gap: .65rem; }
+  .conf-year, .honors-year { color: var(--accent); }
+  .slide-actions { gap: .25rem 1rem; }
+  .slide-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .slide-file-meta { flex-basis: 100%; }
+}
+@media (max-width: 22.5rem) {
+  .dissertation-step-label { font-size: .6875rem; }
+  .dissertation-step { padding-inline: 0; }
 }

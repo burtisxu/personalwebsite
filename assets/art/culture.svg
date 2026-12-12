@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none">
+  <defs>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#b2dfef"/><stop offset="1" stop-color="#f4fbfc"/>
+    </linearGradient>
+    <linearGradient id="mid" x2=".15" y2="1">
+      <stop stop-color="#78c4d7"/><stop offset="1" stop-color="#d4edf1"/>
+    </linearGradient>
+    <linearGradient id="front" x2="1" y2=".3">
+      <stop stop-color="#92d1e4"/><stop offset="1" stop-color="#3697b0"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#d4f0ff"/>
+    </linearGradient>
+    <g id="tree" fill="currentColor">
+      <path d="M0 0v-12l-2.5-2.6.9-.5 2 2 1.3-5 .6.2-.5 6L5-15l.3.8L1-10l.5 10Z"/>
+      <path d="M-5-14q-2-2 2-2c2-3 5-2 7 0 5 0 3 2 1 2Zm1-5q0-2 2-2 3-4 5 0 2 0 2 2Zm-3 10q0-2 3-2 2-3 5 0 5-1 6 2Z"/>
+    </g>
+    <g id="roof">
+      <path d="M-13 9q9-1 13-7 4 6 13 7l4-1-2 2q-15 2-30 0l-2-2Z"/>
+      <path d="M-10 10v8l2-.5V11h4v5h2v-5h4v5h2v-5h4v7h2v-8Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h360v120H0z"/>
+  <circle cx="87" cy="47" r="20" fill="#bee6f6"/>
+  <path d="M0 53Q25 37 41 43T85 56q16 4 40-7l19-9q13-7 29-1l34 14 27 3 52-23 23 3q19 1 51-16V120H0Z" fill="url(#back)"/>
+  <path d="M0 33q12 4 28 16l29 14 20 4q26 0 53 13l45 2q35-2 64-15l56-15 41-18 24-2v88H0Z" fill="url(#mid)"/>
+  <path d="M0 102Q52 93 86 82l57-20q28-7 44-1t54 17q37 9 119-13v55H0Z" fill="url(#mid)"/>
+  <path d="M125 120q41-12 64-23l32-16 30-7 23 3 39-12 47-20v75Z" fill="url(#front)"/>
+  <g fill="#328ba7" transform="translate(243 5)">
+    <path d="M0 0 1 9h-2Z"/><circle cy="6" r="1.5"/>
+    <use href="#roof" transform="translate(0 5) scale(.71)"/>
+    <use href="#roof" transform="translate(0 12) scale(.83)"/>
+    <use href="#roof" transform="translate(0 20) scale(.97)"/>
+    <use href="#roof" transform="translate(0 29) scale(1.09)"/>
+    <use href="#roof" transform="translate(0 39) scale(1.23)"/>
+    <use href="#roof" transform="translate(0 49.5) scale(1.38)"/>
+    <path d="M-17 73v-2h34v2h5v3h-44v-3Z"/>
+  </g>
+  <g color="#439ab2">
+    <use href="#tree" transform="translate(305 73) scale(1.4)"/>
+    <use href="#tree" transform="translate(292 73) scale(.9)"/>
+    <use href="#tree" transform="translate(279 78) scale(.68)"/>
+    <use href="#tree" transform="translate(212 88) scale(.9)"/>
+    <use href="#tree" transform="translate(198 96) scale(.7)"/>
+    <use href="#tree" transform="translate(324 63) scale(.9)"/>
+  </g>
+  <path d="M0 65q13-5 35 3l44 16 32 7q24 2 46 11l75 18H0Z" fill="url(#front)"/>
+  <path d="M0 83q18-3 45 10l55 17q26 10 69 10H0Zm360-10q-33 10-57 21t-41 13l-54 13h152Z" fill="#267f9f" opacity=".66"/>
+  <path d="m147 23 4 2.5 5-3m7-7 3 2 3-2m6 11 3 1.5 4-2.5" stroke="#61a9be" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,266 @@
+/* Profile */
+#hero { padding-block: clamp(3.75rem, 5.5vw, 5.625rem); }
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35%;
+  grid-template-areas: "identity photo" "copy photo";
+  column-gap: 8%;
+  align-items: center;
+}
+.hero-identity { grid-area: identity; align-self: end; }
+.hero-text { grid-area: copy; align-self: start; }
+.hero-name {
+  font-size: clamp(3.625rem, 6.05vw, 5.25rem);
+  font-weight: 700;
+  letter-spacing: -.027em;
+  word-spacing: .028em;
+  line-height: 1.04;
+  margin: 0 0 1.125rem -.045em;
+}
+.hero-title, .hero-affiliation {
+  line-height: 1.3;
+  font-size: clamp(1.25rem, 2.05vw, 1.625rem);
+  font-weight: 550;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+.hero-affiliation {
+  color: #6a6a70;
+  margin-top: .2rem;
+  font-size: clamp(1.125rem, 1.75vw, 1.4375rem);
+  font-weight: 450;
+}
+.hero-bio {
+  max-width: 57ch;
+  margin-top: 1.5rem;
+  color: #505055;
+  font-size: clamp(1.0625rem, 1.45vw, 1.1875rem);
+  line-height: 1.55;
+  letter-spacing: -.008em;
+  text-wrap: pretty;
+}
+:is(.hero-title,.hero-affiliation,.hero-bio):empty { display: none; }
+.hero-photo { grid-area: photo; }
+.hero-avatar {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9/10;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: clamp(1.5rem, 2.6vw, 2.25rem);
+  box-shadow: 0 12px 32px rgb(34 40 56 / 8%);
+  background: var(--surface);
+}
+.hero-inner:has(.hero-photo[hidden]) {
+  grid-template-columns: 1fr;
+  grid-template-areas: "identity" "copy";
+}
+.hero-links, .hero-links a, #contact, .contact-links, .contact-link {
+  display: flex;
+  align-items: center;
+}
+.hero-links {
+  flex-wrap: wrap;
+  gap: .75rem 1.875rem;
+  margin-top: 1.875rem;
+}
+.hero-links a {
+  justify-content: center;
+  min-height: 3rem;
+  gap: .35rem;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  font-weight: 450;
+  letter-spacing: -.01em;
+  color: var(--accent);
+  text-decoration: none;
+}
+.hero-links .hero-cv {
+  gap: .625rem;
+  border-radius: 2rem;
+  padding: .75rem 1.5rem;
+  background: #0071e3;
+  color: #fff;
+}
+.hero-cv:hover { background: #0066cf; }
+.hero-cv:active { background: #0059bd; }
+.hero-research svg { transition: transform .18s ease; }
+.hero-research:hover svg { transform: translateX(3px); }
+.hero-research:hover, .contact-link:hover { text-decoration: underline; }
+
+#contact {
+  margin-top: 1.875rem;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font-size: .9375rem;
+}
+#contact h2 {
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.contact-links {
+  flex-wrap: wrap;
+  gap: 0 1.375rem;
+  min-width: 0;
+}
+.contact-link {
+  color: var(--muted);
+  gap: .42rem;
+  text-decoration: none;
+  min-height: 2.75rem;
+  min-width: 0;
+}
+.contact-link::after, .contact-link[href^="mailto:"]::before {
+  content: "";
+  flex: none;
+  width: .75rem;
+  height: .75rem;
+  background: url("assets/art/out.svg") center/contain no-repeat;
+}
+.contact-link[href^="mailto:"]::after { display: none; }
+.contact-link[href^="mailto:"]::before {
+  width: 1.125rem;
+  height: 1.125rem;
+  background-image: url("assets/art/mail.svg");
+}
+.contact-link:hover { color: var(--accent); }
+
+/* Research interests and education */
+.home-details {
+  padding-block: clamp(3rem, 4.5vw, 4.25rem) var(--section-space);
+  background: var(--surface);
+}
+.home-details > section:not([hidden]) + section { margin-top: var(--section-space); }
+.home-details h2 {
+  margin-bottom: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-size: clamp(2rem, 3.2vw, 2.625rem);
+  font-weight: 650;
+  letter-spacing: -.026em;
+}
+.interest-list {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0, 1fr));
+  gap: clamp(1rem, 1.9vw, 1.5rem);
+}
+.research-card, .edu-list {
+  --inset: clamp(1.5rem, 2.4vw, 2rem);
+  background: var(--paper);
+  border-radius: 1.625rem;
+  overflow: hidden;
+}
+.research-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--inset) var(--inset) 0;
+}
+.research-card-title, .edu-degree {
+  font-size: clamp(1.3125rem, 1.85vw, 1.5625rem);
+  line-height: 1.16;
+  font-weight: 620;
+  letter-spacing: -.02em;
+}
+.research-card-title { text-wrap: balance; }
+.keep-together { white-space: nowrap; }
+.research-card-desc, .edu-school {
+  margin-top: .8rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.46;
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.research-card-desc { margin-bottom: 1rem; }
+.research-card[data-art=culture] { --art: url("assets/art/culture.svg"); }
+.research-card[data-art=migration] { --art: url("assets/art/migration.svg"); }
+.research-card[data-art=history] { --art: url("assets/art/history.svg"); }
+.research-card:not([data-art]) { padding-bottom: 1.25rem; }
+.research-card[data-art]::after {
+  content: "";
+  margin: auto calc(-1 * var(--inset)) 0;
+  aspect-ratio: 3/1;
+  background: var(--art, none) center bottom / cover no-repeat;
+}
+.edu-list { padding: 0 var(--inset); list-style: none; }
+.edu-item {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: .4rem 1rem;
+  padding: 1.875rem .25rem;
+  align-items: baseline;
+}
+.edu-item + .edu-item { border-block-start: 1px solid var(--rule); }
+.edu-school { margin: 0; grid-column: 1/-1; }
+.edu-year {
+  color: var(--muted);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 64rem) {
+  .hero-inner { column-gap: 5%; }
+  .hero-bio { margin-top: 1.125rem; text-wrap: balance; }
+  .hero-links { margin-top: 1.375rem; }
+  #contact { margin-top: 1rem; }
+  #contact, .contact-links { column-gap: 1rem; }
+  .research-card-desc { font-size: 1rem; }
+}
+@media (min-width: 37rem) and (max-width: 59rem) {
+  .interest-list { grid-template-columns: 1fr; }
+  .research-card { position: relative; padding-right: 42%; padding-bottom: 1.5rem; }
+  .research-card-desc { margin-bottom: 0; }
+  .research-card[data-art]::after {
+    position: absolute;
+    inset: auto 0 0 auto;
+    margin: 0;
+    width: 42%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 32%);
+    mask-image: linear-gradient(90deg, transparent, black 32%);
+  }
+}
+@media (max-width: 46rem) {
+  #hero { padding-block: 2.25rem 2.75rem; }
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "identity" "copy";
+    justify-items: center;
+    text-align: center;
+  }
+  .hero-avatar { width: clamp(9.25rem, 37vw, 12rem); aspect-ratio: 1; border-radius: 50%; }
+  .hero-photo { margin-bottom: 1.375rem; }
+  .hero-name { font-size: clamp(2.875rem, 12.5vw, 3.875rem); margin: 0 0 .75rem; }
+  .hero-title { font-size: clamp(1.0625rem, 4.8vw, 1.375rem); }
+  .hero-affiliation { font-size: clamp(1rem, 4.4vw, 1.25rem); }
+  .hero-bio { max-width: 48ch; font-size: 1.0625rem; line-height: 1.52; text-wrap: balance; }
+  .hero-links, #contact, .contact-links { justify-content: center; }
+  .hero-links { column-gap: clamp(.85rem, 5vw, 1.75rem); }
+  .hero-links a { min-height: 2.875rem; font-size: 1rem; }
+  .hero-links .hero-cv { padding-inline: 1.125rem; gap: .45rem; }
+  #contact { margin-top: 1.875rem; flex-direction: column; font-size: .9375rem; }
+}
+@media (max-width: 36.99rem) {
+  .interest-list { grid-template-columns: 1fr; gap: 1.25rem; }
+  .research-card, .edu-list { --inset: clamp(1.375rem, 7vw, 2rem); border-radius: 1.375rem; }
+  .research-card-title { font-size: 1.5rem; }
+  .research-card-desc { margin-bottom: .75rem; font-size: 1.0625rem; }
+}
+@media (max-width: 46rem) {
+  .edu-item { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 0; }
+  .edu-year { grid-row: 1; color: var(--accent); font-size: .9375rem; }
+  .edu-school { font-size: 1rem; }
+}
+@media (max-width: 22.5rem) {
+  .hero-links { column-gap: .75rem; }
+  .hero-links a { font-size: .9375rem; }
+  .hero-links .hero-cv { padding-inline: .8rem; }
+  .hero-links a { gap: .175rem; }
+  .hero-links .hero-cv svg { width: 1rem; }
+  #contact { font-size: .875rem; }
+}
+@media print {
+  #hero, .home-details { padding-block: 1rem; background: white; }
+  .research-card[data-art]::after { display: none; }
+  .research-card { padding: 0; }
+}

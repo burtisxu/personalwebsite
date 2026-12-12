@@ -885,218 +885,132 @@
   };
 
 
-  /* =========================================================
-     Public API
-     ========================================================= */
+  /* Shared URL policy for the editor and public pages. Keep relative
+     paths relative so downloads also work from an unpacked local copy. */
+  window.siteURL = function (value, kind) {
+    if (typeof value !== "string" || /[\u0000-\u001f\u007f-\u009f\\]/.test(value)) return "";
+    const href = value.trim();
+    if (!href || href.startsWith("//")) return "";
+
+    if (kind === "avatar" && /^data:/i.test(href)) {
+      const match = /^data:image\/(?:jpeg|png|webp|gif);base64,([a-z0-9+/]+)(={0,2})$/i.exec(href);
+      if (!match) return "";
+      const size = match[1].length, padding = match[2].length;
+      if (size % 4 === 1 || (padding && (size + padding) % 4 !== 0)) return "";
+      return href;
+    }
+
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(href)) {
+      return kind === "external" ? "" : href;
+    }
+    if (!/^https?:\/\/[^/?#]/i.test(href)) return "";
+    try {
+      const target = new URL(href);
+      if (target.username || target.password) return "";
+      if (kind === "avatar" && target.protocol !== "https:") return "";
+      return href;
+    } catch {
+      return "";
+    }
+  };
+
+  const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  const clone = value => JSON.parse(JSON.stringify(value));
+
+  // Accept both legacy plain text and the editor's structured author lists.
+  function readField(key, value) {
+    if (key in Object.prototype || key === "prototype") return undefined;
+    if (key === "authors" || key === "coauthors") {
+      if (typeof value === "string") return value;
+      return Array.isArray(value) ? value.filter(author =>
+        typeof author === "string" || (isRecord(author) && typeof author.name === "string")
+      ) : [];
+    }
+    if (key === "abstract" && typeof value !== "string") return "";
+    if (key === "notes" && Array.isArray(value)) return value.filter(note => typeof note === "string");
+    return value;
+  }
+
+  // Merge into a fresh copy. Arrays are editor-owned lists, never merged by
+  // index. An explicitly empty array is a valid request to hide the section.
+  function merge(base, saved) {
+    if (Array.isArray(base)) {
+      if (!Array.isArray(saved)) return base;
+      const rows = saved.filter(isRecord);
+      return saved.length && !rows.length ? base : rows;
+    }
+    if (isRecord(base)) {
+      if (isRecord(saved)) {
+        for (const [key, value] of Object.entries(saved)) {
+          base[key] = key in base ? merge(base[key], value) : value;
+        }
+      }
+      return base;
+    }
+    return typeof saved === typeof base ? saved : base;
+  }
+
+  function migrate(data, saved) {
+    // Older v7 copies included only the first two awards. Never repopulate
+    // an intentionally cleared or custom list.
+    const awards = data.honorsAwards;
+    if (awards.length === 2 && DEFAULTS.honorsAwards.slice(0, 2).every(original =>
+      awards.some(item => item.title === original.title &&
+        String(item.year).trim() === original.year && (item.institution || "") === original.institution)
+    )) {
+      awards.push(...clone(DEFAULTS.honorsAwards.slice(2)));
+    }
+
+    const thesis = saved.dissertation;
+    if (isRecord(thesis) && !("topic" in thesis)) {
+      // Preserve older custom titles and restore only the original blank placeholder.
+      if (typeof thesis.title === "string" && thesis.title.trim()) {
+        data.dissertation.topic = thesis.title;
+      } else if (["summary", "status", "latestUpdate", "updated", "link"].every(
+          key => !String(thesis[key] || "").trim()) &&
+          !thesis.chapters?.length && !thesis.papers?.length && !thesis.overall &&
+          (!Array.isArray(thesis.milestones) || !thesis.milestones.some(step => step?.status))) {
+        data.dissertation = clone(DEFAULTS.dissertation);
+      }
+    }
+
+    for (const paper of data.workingPapers) {
+      if ("notes" in paper) continue;
+      const original = DEFAULTS.workingPapers.find(item => item.id === paper.id);
+      paper.notes = clone(original?.notes || []);
+    }
+    return data;
+  }
+
+  window.getDefaults = () => clone(DEFAULTS);
 
   window.loadSiteData = function () {
-
     try {
-
-      var raw =
-        localStorage.getItem(STORAGE_KEY);
-
-      if (raw) {
-
-        var parsed =
-          JSON.parse(raw);
-
-        var merged = deepMerge(
-          DEFAULTS,
-          parsed
-        );
-
-
-        // The local editor saved the original two published awards with the rest of the site data.
-        if (Array.isArray(parsed.honorsAwards)) {
-          var savedAwards = parsed.honorsAwards;
-          var missingAwards = DEFAULTS.honorsAwards.filter(function (award) {
-            return award.id > 2 && !savedAwards.some(function (savedAward) {
-              return savedAward &&
-                savedAward.title === award.title &&
-                String(savedAward.year).trim() === award.year &&
-                (savedAward.institution || "") === award.institution;
-            });
-          });
-          merged.honorsAwards = savedAwards.concat(deepClone(missingAwards));
-        }
-
-
-        /* Replace a saved, untouched dissertation placeholder
-         * with the published topic, preserving all other data. */
-        var savedDissertation = parsed.dissertation;
-        if (
-          savedDissertation &&
-          !Object.prototype.hasOwnProperty.call(savedDissertation, "topic") &&
-          ["title", "summary", "status", "latestUpdate", "updated", "link"].every(
-            function (key) {
-              return !String(savedDissertation[key] || "").trim();
-            }
-          ) &&
-          (!Array.isArray(savedDissertation.chapters) || !savedDissertation.chapters.length) &&
-          (!Array.isArray(savedDissertation.milestones) ||
-            savedDissertation.milestones.every(function (step) {
-              return !step || !step.status;
-            }))
-        ) {
-          merged.dissertation = deepClone(DEFAULTS.dissertation);
-        }
-
-
-        /*
-         * Preserve newly added default notes for visitors who
-         * already have an older v7 working-papers array saved
-         * in localStorage. Explicitly saved notes (including an
-         * empty array) are left unchanged.
-         */
-        if (
-          Array.isArray(merged.workingPapers)
-        ) {
-
-          merged.workingPapers.forEach(
-            function (paper) {
-
-              if (
-                paper &&
-                !Object.prototype.hasOwnProperty.call(
-                  paper,
-                  "notes"
-                )
-              ) {
-
-                var defaultPaper =
-                  DEFAULTS.workingPapers.find(
-                    function (candidate) {
-                      return candidate.id === paper.id;
-                    }
-                  );
-
-                paper.notes =
-                  defaultPaper
-                    ? deepClone(defaultPaper.notes || [])
-                    : [];
-
-              }
-
-            }
-          );
-
-        }
-
-
-        return merged;
-
-      }
-
-    } catch (e) {
-
-      /*
-       * Corrupted or unavailable storage.
-       * Fall back to deployed defaults.
-       */
-
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const saved = raw && JSON.parse(raw, readField);
+      if (isRecord(saved)) return migrate(merge(clone(DEFAULTS), saved), saved);
+    } catch {
+      // Storage may be disabled or corrupt. Reading never overwrites a saved draft.
     }
-
-    return deepClone(DEFAULTS);
-
+    return clone(DEFAULTS);
   };
-
 
   window.saveSiteData = function (data) {
-
+    if (!isRecord(data)) return false;
     try {
-
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(data)
-      );
-
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       return true;
-
-    } catch (e) {
-
+    } catch {
       return false;
-
     }
-
   };
-
 
   window.resetSiteData = function () {
-
     try {
-
-      localStorage.removeItem(
-        STORAGE_KEY
-      );
-
-    } catch (e) {
-
-      /* Ignore storage errors */
-
+      localStorage.removeItem(STORAGE_KEY);
+      return clone(DEFAULTS);
+    } catch {
+      return null;
     }
-
-    return deepClone(DEFAULTS);
-
   };
-
-
-  window.getDefaults = function () {
-
-    return deepClone(DEFAULTS);
-
-  };
-
-
-  /* =========================================================
-     Helpers
-     ========================================================= */
-
-  function deepClone(obj) {
-
-    return JSON.parse(
-      JSON.stringify(obj)
-    );
-
-  }
-
-
-  function deepMerge(base, override) {
-
-    var out =
-      deepClone(base);
-
-
-    if (
-      !override ||
-      typeof override !== "object"
-    ) {
-
-      return out;
-
-    }
-
-
-    Object.keys(
-      override
-    ).forEach(
-      function (key) {
-
-        if (
-          override[key] !== undefined
-        ) {
-
-          out[key] =
-            override[key];
-
-        }
-
-      }
-    );
-
-
-    return out;
-
-  }
-
 })();

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#dbeeff"/>
+    </linearGradient>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#b5d7ff"/><stop offset="1" stop-color="#e4f2ff"/>
+    </linearGradient>
+    <linearGradient id="front" x2=".25" y2="1">
+      <stop stop-color="#327edf"/><stop offset="1" stop-color="#80b7ff"/>
+    </linearGradient>
+    <linearGradient id="middle" x2=".4" y2="1">
+      <stop stop-color="#6ba6f5"/><stop offset="1" stop-color="#c5e1fc"/>
+    </linearGradient>
+    <linearGradient id="trail">
+      <stop stop-color="#95c1fb"/><stop offset=".65" stop-color="#3983e4"/><stop offset="1" stop-color="#6db3fd"/>
+    </linearGradient>
+    <g id="dot">
+      <circle r="7" fill="#3c94ff" fill-opacity=".2"/>
+      <circle r="4" fill="#147cec" stroke="#fff" stroke-width="1.5"/>
+    </g>
+    <pattern id="floors" width="2" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h2" stroke="#fff" opacity=".5"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h360v120H0z"/>
+  <path fill="url(#haze)" d="M0 67h12V52h12v19h22V59h8v4h20V42h12v29h7V58h20v7h13V45h13v23h16v6h11V58h10v22h22V49h20v16h12V48h22v20h26V47h8v25h11V61h4V45h10v-8h8v29h10V50h8v20h9V60h24v60H0Z"/>
+  <g fill="url(#middle)">
+    <path d="M0 82h13V64h16v18h9V50h12v17h14v16h16V69h19V56h7v10h11v14h9V62h21v25h14V69h18v7h22V56h15v14h11v20h19V64h10v7h21v12h17V54h11v25h19V61h12V43h8v34h16v43H0Z"/>
+    <path d="M107 74V38l13-8v44Z"/>
+  </g>
+  <g fill="url(#front)">
+    <path d="M0 89h18V76h7V64h10v20h8V73h10v17h13V50h15v34h9V72h6v21h9V78h21v19h23V74h12v25h18V84h12v13h19V74h18V60h9v17h15v-4h22V59h14v26h6V70h13v32h15V85h15V70h14v18h9v32H0Z"/>
+    <path d="M199 86V43l9-10 8 11v42Zm42 0c0-20 1-41 7-63l9-3c-2 26 6 43 7 66Zm26-6V31l11-3 3 52Z"/>
+    <path d="M172 99 180 72l1-38h2l1 38 9 27h-4l-7-21-6 21Z"/>
+    <circle cx="182" cy="70" r="8"/><circle cx="182" cy="48" r="4.5"/>
+  </g>
+  <path d="M182 43V26m26 17V26" stroke="#4a8fe6"/>
+  <path d="M66 54h15v32H66Zm133-10h17v44h-17Zm46-5h12l4 38h-19Z" fill="url(#floors)"/>
+  <path d="M-6 90c64-17 94 18 153 18 72 0 133-33 213-9v21H-6Z" fill="#5a9aeb"/>
+  <path d="M0 110q71-20 145 0t130-1q42-13 85-4v15H0Z" fill="#327dd6"/>
+  <g stroke="url(#trail)" stroke-linecap="round">
+    <path d="M-20 91q100-136 203-24 47-78 133-16l49 43" stroke-dasharray="3 4" stroke-width="1.4"/>
+    <path d="M40 77Q147-43 290 67q39-28 79-32" stroke-width="1.45"/>
+    <path d="M96 85q81-63 153-28" stroke-width="1.2"/>
+  </g>
+  <use href="#dot" x="40" y="77"/><use href="#dot" x="142" y="17.5"/><use href="#dot" x="182" y="66"/><use href="#dot" x="290" y="67"/>
+</svg>

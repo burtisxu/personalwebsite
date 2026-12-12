@@ -6,6 +6,8 @@
        ========================================================= -->
 
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <meta
     name="viewport"
@@ -347,20 +349,25 @@
        Styles
        ========================================================= -->
 
-  <link rel="stylesheet" href="site.css?v=20261129">
-  <link rel="stylesheet" href="layout.css?v=20261129">
+  <link rel="stylesheet" href="site.css?v=20261212">
+  <link rel="stylesheet" href="layout.css?v=20261212">
+  <script defer src="data.js?v=20261212"></script>
+  <script defer src="site.js?v=20261212"></script>
 </head>
 <body data-page="slides">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="primary-nav" aria-label="Primary navigation">
     <div class="container nav-inner">
-      <a href="./" class="nav-name" id="navName">Haolun Xu</a>
-      <ul class="nav-links">
-        <li><a href="./">Home</a></li>
+      <a href="index.html" class="nav-name" id="navName">Haolun Xu</a>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryLinks" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="primaryLinks">
+        <li><a href="index.html">Home</a></li>
         <li><a href="research.html">Research</a></li>
         <li><a href="slides.html" class="active-nav" aria-current="page">Paper Slides</a></li>
         <li><a href="activities.html">Activities</a></li>
-        <li><a href="cv.pdf" data-cv-link target="_blank" rel="noopener noreferrer" aria-label="Open curriculum vitae">CV</a></li>
+        <li><a href="cv.pdf" data-cv-link target="_blank" rel="noopener noreferrer" aria-label="Open curriculum vitae">CV<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a></li>
       </ul>
     </div>
   </nav>
@@ -441,7 +448,5 @@
       <a id="footerEmail" href="mailto:haolun_xu@ruc.edu.cn">Email</a>
     </div>
   </footer>
-  <script src="data.js?v=20261125"></script>
-  <script src="site.js?v=20261125"></script>
 </body>
 </html>

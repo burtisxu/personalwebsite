@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e4e6ff"/>
+    </linearGradient>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#c5cafb"/><stop offset="1" stop-color="#edeffe"/>
+    </linearGradient>
+    <linearGradient id="middle" x2=".1" y2="1">
+      <stop stop-color="#a0abed"/><stop offset="1" stop-color="#d8ddff"/>
+    </linearGradient>
+    <linearGradient id="front" x2=".3" y2="1">
+      <stop stop-color="#6e7ad6"/><stop offset="1" stop-color="#aab3f3"/>
+    </linearGradient>
+    <pattern id="arches" width="10" height="30" patternUnits="userSpaceOnUse">
+      <path d="M2 28V12a3 3 0 1 1 6 0v16Z" fill="#e1e4ff" opacity=".8"/>
+    </pattern>
+    <g id="house" fill="currentColor">
+      <path d="M0 0v-13l9-10 9 10V0Zm18 0v-13l-9-10h18l10 10V0Z"/>
+      <path d="M18 0v-13l-9-10h18l10 10V0Z" fill="#f3f5ff" opacity=".38"/>
+      <path d="M6-15h6v4H6zm-2 7h3v6H4zm7 0h3v6h-3z" fill="#ebeaff"/>
+    </g>
+    <g id="hall">
+      <path d="M0 0v-28h82V0Z" fill="url(#front)"/>
+      <path d="M0-28h82l-6-10H7Z" fill="#7782d2"/>
+      <path fill="url(#arches)" d="M1 0v-25h79V0Z"/>
+      <path d="M-2-26h86m-83 2h80" stroke="#f6f7ff" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h360v120H0z"/>
+  <circle cx="266" cy="47" r="26" fill="#d9ddff"/>
+  <path d="M0 50q29-13 67-8l44 10q41 13 83 0t59-4q21 6 51-4l56-15v91H0Z" fill="url(#back)"/>
+  <path d="M0 67q39 5 82-6t88 6q31 12 70-2t69-1q22 0 51-6v62H0Z" fill="url(#middle)"/>
+  <g color="#b4bdf5">
+    <use href="#house" x="12" y="81"/><use href="#house" x="46" y="84"/><use href="#house" x="83" y="81"/>
+    <use href="#house" x="202" y="90"/><use href="#house" x="234" y="85"/><use href="#house" x="264" y="83"/>
+    <use href="#house" x="294" y="75"/><use href="#house" x="324" y="79"/>
+  </g>
+  <g color="#909ce4">
+    <use href="#house" x="-14" y="96"/><use href="#house" x="24" y="102"/><use href="#house" x="245" y="101"/>
+    <use href="#house" x="277" y="102"/><use href="#house" x="309" y="93"/><use href="#house" x="346" y="98"/>
+  </g>
+  <use href="#hall" x="34" y="117"/>
+  <use href="#hall" x="145" y="117"/>
+  <path d="M110 120V42h40v78Z" fill="url(#front)"/>
+  <path d="M142 42h8v74h-8Z" fill="#636bbb" opacity=".48"/>
+  <path d="M113 46V30h34v16Z" fill="#828ede"/>
+  <path d="M111 31q2-15 17-17l2-7 2 7q15 2 17 17Z" fill="#6975ce"/>
+  <path d="M130 14V4m-10 26q0-12 10-16 9 4 10 16" stroke="#a9b5f2" stroke-width="1.5"/>
+  <path d="M109 31h42m-43 14h44m-44 34h44m-44 5h44" stroke="#5965b9" stroke-width="2.5"/>
+  <path d="M118 36h24v7h-24Z" fill="#f1f0ff"/>
+  <path d="M124 36v8m6-8v8m6-8v8" stroke="#7d89db" stroke-width="2.5"/>
+  <circle cx="130" cy="62" r="12" fill="#f0f3ff" stroke="#505eb7" stroke-width="2"/>
+  <path d="M130 52v1m0 18v1m-10-10h1m18 0h1m-16-5 6 5 5-7" stroke="#525fc1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M117 88h26v29h-26Z" fill="url(#arches)"/>
+  <path d="M0 94q23 7 37 12t48 9h70q37 1 79-19t63-1q20 13 63-14v39H0Z" fill="#8997e7"/>
+  <path d="M0 101q33-4 63 8l61 11H0Zm360-7q-20 1-41 8t-45 3q-21-3-54 8l-50 7h190Z" fill="#626fce"/>
+  <path d="m193 32 5 2 5-3m7-8 3 2 4-2m4 10 4 2 4-3" stroke="#8f99df" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
