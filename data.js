@@ -791,7 +791,7 @@
           "",
 
         conference:
-          "The 25th China Economics Annual Conference\nThe 12th International Workshop on Regional, Urban, and Spatial Economics in China (RUSE)",
+          "The 25th China Economics Annual Conference\nThe 12th International Workshop on Regional, Urban, and Spatial Economics in China (RUSE)\nThe 5th Academic Forum on Intergenerational Mobility in China (2025)",
 
         location:
           "Shanghai, China",
