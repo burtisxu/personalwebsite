@@ -791,33 +791,13 @@
           "",
 
         conference:
-          "The 25th China Economics Annual Conference",
+          "The 25th China Economics Annual Conference\nThe 12th International Workshop on Regional, Urban, and Spatial Economics in China (RUSE)",
 
         location:
           "Shanghai, China",
 
         date:
           "2025",
-
-        type:
-          "Presentation"
-      },
-
-
-      {
-        id: 3,
-
-        title:
-          "",
-
-        conference:
-          "The 12th International Workshop on Regional, Urban, and Spatial Economics in China (RUSE)",
-
-        location:
-          "Wuhan, China",
-
-        date:
-          "2024",
 
         type:
           "Presentation"
