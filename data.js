@@ -226,7 +226,7 @@
   {
     id: 3,
 
-    title: "Labor Mobility and Economic Development",
+    title: "Female Migration and Productivity: Evidence from School Consolidation in China",
 
     authors: [
       {
