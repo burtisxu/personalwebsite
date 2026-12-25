@@ -239,14 +239,14 @@
 
     abstract: "",
 
-    ssrn: "",
+    ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7864978",
 
     fullText: "",
 
     link: "",
 
     notes: [
-      "Draft coming soon.",
+      "Draft now available on SSRN.",
       "Presented at the 6th CCER–NCER Symposium on the Chinese Economy, the 2026 China Young Economists Forum, the 25th China Economics Annual Conference, and the 12th International Workshop on Regional, Urban, and Spatial Economics.",
       "Presented as a poster at the 2026 PHBS–IER Conference, and the 2026 CUHK Summer School of Asia in the Global Economy."
     ]
