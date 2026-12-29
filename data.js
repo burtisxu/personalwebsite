@@ -128,7 +128,20 @@
 
       link: "",
 
-      chapters: []
+      chapters: [],
+
+papers: [
+  {
+    title: "Paper 1",
+    progress: {
+      topic: "done",
+      data: "done",
+      analysis: "current",
+      writing: "pending",
+      complete: "pending"
+    }
+  }
+]
 
     },
 
