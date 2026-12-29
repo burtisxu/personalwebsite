@@ -108,15 +108,15 @@
 
     dissertation: {
 
-      topic: "China’s Structural Transformation in the 20th and 21st Centuries",
+      topic: "",
 
       summary: "",
 
       status: "Topic selection",
 
       milestones: [
-        { label: "Topic", status: "current" },
-        { label: "Data", status: "pending" },
+        { label: "Topic", status: "done" },
+        { label: "Data", status: "current" },
         { label: "Analysis", status: "pending" },
         { label: "Writing", status: "pending" },
         { label: "Defense", status: "pending" }
