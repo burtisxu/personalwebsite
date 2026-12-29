@@ -112,7 +112,7 @@
 
       summary: "",
 
-      status: "Topic selection",
+      status: "Data collection",
 
       milestones: [
         { label: "Topic", status: "done" },
